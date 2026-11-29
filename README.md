@@ -1,16 +1,18 @@
-# Multi Window Pro — Netlify build hotfix
+# Multi Window Pro — No-Key Edition
 
-This layout keeps the three frontend files at the repository root to make replacing the existing GitHub files easier. During deployment Netlify copies them into `public/` before publishing, fixing the error "Deploy directory 'public' does not exist".
+This is the no-license version. It opens multiple website URLs in separate browser tabs/windows and saves the list in the current browser's local storage.
 
-## Required repository layout
-- Root: `index.html`, `app.js`, `styles.css`, `netlify.toml`, `package.json`
-- `netlify/lib.js`
-- `netlify/functions/activate.js`
-- `netlify/functions/admin.js`
-- `netlify/functions/heartbeat.js`
+## Deploy to Netlify from GitHub
+1. Upload the contents of this folder to the root of your GitHub repository, preserving `public/`.
+2. In Netlify, import the repository.
+3. Build command: leave blank (or use the command in `netlify.toml`).
+4. Publish directory: `public`.
+5. Deploy.
 
-Upload/replace the files while preserving these paths. Remove the old root-level `activate.js`, `admin.js`, `heartbeat.js`, and `lib.js` after confirming their nested replacements are present.
+No ADMIN_KEY, SESSION_SECRET, license backend, or environment variables are required.
 
-Set Netlify environment variables `ADMIN_KEY` and `SESSION_SECRET` (different random secrets; SESSION_SECRET at least 32 characters), then trigger a new deploy. Ensure the Netlify build settings do not override the `netlify.toml` build command, publish directory, or functions directory.
+## Status note
+The ONLINE indicator only means this dashboard page is currently open. This no-key edition does not track multiple users or provide central online presence.
 
-Admin Key is entered in Admin Console to create User Keys. Only a generated User Key goes in the main login box.
+## Browser limitation
+This opens website URLs as separate browser tabs/windows. It cannot launch native Windows applications or control a Windows desktop. Pop-up permissions may be required, and some sites may block being embedded.
