@@ -1,8 +1,8 @@
 {
   "name": "multi-window-pro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Multi Window Pro Netlify application",
+  "description": "Multi Window Pro - Netlify Functions license dashboard",
   "dependencies": {
     "@netlify/blobs": "^10.3.0"
   }
