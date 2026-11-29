@@ -1,0 +1,2 @@
+const {json,requireLicense,putLicense}=require("../lib");
+exports.handler=async e=>{if(e.httpMethod!=="POST")return json(405,{error:"Method not allowed"});try{const {id,lic}=await requireLicense(e);lic.lastSeen=Date.now();await putLicense(id,lic);return json(200,{status:"online",serverTime:Date.now()})}catch(err){return json(401,{error:err.message})}};
